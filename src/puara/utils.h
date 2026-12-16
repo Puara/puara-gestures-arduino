@@ -23,10 +23,15 @@
 #include <puara/utils/chrono.h>
 #include <puara/utils/circularbuffer.h>
 #include <puara/utils/discretizer.h>
+#include <puara/utils/gyroCalibration.h>
 #include <puara/utils/includeEigen.h>
 #include <puara/utils/leakyintegrator.h>
 #include <puara/utils/maprange.h>
+#include <puara/utils/oneeuro.h>
+#include <puara/utils/peakdetector.h>
+#include <puara/utils/normalizer.h>
 #include <puara/utils/rollingminmax.h>
+#include <puara/utils/schmitttrigger.h>
 #include <puara/utils/smooth.h>
 #include <puara/utils/threshold.h>
 #include <puara/utils/wrap.h>
@@ -244,15 +249,15 @@ inline double utesla_to_gauss(double reading)
  * positive z-axis.
  * See : https://en.wikipedia.org/wiki/Spherical_coordinate_system
  */
-inline Coord3D spheric_to_cartesian(Spherical polarCoords)
+inline Coord3D spheric_to_cartesian(Spherical sphericCoords)
 {
   Coord3D cartesianCoords;
 
   cartesianCoords.x
-      = polarCoords.r * cos(polarCoords.azimuth) * sin(polarCoords.elevation);
+      = sphericCoords.r * cos(sphericCoords.azimuth) * sin(sphericCoords.elevation);
   cartesianCoords.y
-      = polarCoords.r * sin(polarCoords.elevation) * sin(polarCoords.azimuth);
-  cartesianCoords.z = polarCoords.r * cos(polarCoords.elevation);
+      = sphericCoords.r * sin(sphericCoords.elevation) * sin(sphericCoords.azimuth);
+  cartesianCoords.z = sphericCoords.r * cos(sphericCoords.elevation);
 
   return cartesianCoords;
 }
